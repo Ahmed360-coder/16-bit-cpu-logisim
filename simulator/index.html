@@ -218,6 +218,7 @@ function draw() {
   $("back").disabled = !past.length;
   $("step").disabled = $("instr").disabled = $("run").disabled = end;
   $("run").textContent = running ? "Pause" : "Run";
+  $("now").setAttribute("aria-live", running ? "off" : "polite"); // don't read out every clock of a run
   drawList(); drawMore(c, end);
 }
 
@@ -344,6 +345,13 @@ $("copy").onclick = async () => {
 let kept = "";
 try { kept = localStorage.getItem("cpu16.program") || ""; } catch {}
 choose(0);
+if (document.body.classList.contains("embed")) {
+  // Inside another page: tell it how tall this is, and start running once in view.
+  const size = new ResizeObserver(() => parent.postMessage({ cpuHeight: Math.ceil($("lab").getBoundingClientRect().bottom + scrollY + 12) }, "*"));
+  size.observe($("lab"));
+  const seen = new IntersectionObserver(([e]) => { if (e.isIntersecting) { seen.disconnect(); if (!calm.matches && !state.cycles && !running) $("run").click(); } }, { threshold: 0.3 });
+  seen.observe($("svg"));
+}
 if (kept && !document.body.classList.contains("embed")) own(kept);
 }
 </script>
