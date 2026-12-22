@@ -4,6 +4,12 @@ A small accumulator-based processor built from gates, registers and a common bus
 
 ![The CPU: memory and registers on a shared bus, with the control unit on the right](docs/cpu.png)
 
+## Try it in the browser
+
+[`simulator/`](simulator) is the same CPU as a web page. Step the clock and watch each value travel along the bus, see every control signal, or write your own program. Open `simulator/index.html`; there is nothing to install.
+
+Its model uses the control unit's own equations. `node simulator/test.mjs` checks it against the results below and 500 random programs.
+
 ## Architecture
 
 - 16-bit words, 8-bit addresses and 256 words of memory
